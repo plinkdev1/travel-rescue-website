@@ -3,6 +3,10 @@
 All notable changes to **Travel Rescue — Website**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.4.0] — 2026-06-15
+
+Revision v2 — Phase R11: walkthrough video (`docs/videos/website-walkthrough.webm`) + README section.
+
 ## [0.3.1] — 2026-06-14
 
 Phase H — dependency security pass.

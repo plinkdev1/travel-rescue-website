@@ -64,3 +64,14 @@ cities/prices/reviews are placeholders.
 ## License
 
 Proprietary — © 2026. Sample content; no third-party trademarks.
+
+## 🎥 Walkthrough
+
+A screen recording of the main flows is committed at
+[`docs/videos/website-walkthrough.webm`](docs/videos/website-walkthrough.webm) (1.8M). GitHub shows a **View raw**
+download for `.webm` files — click through to download and play. _(Optional: host it on YouTube/Loom and paste the
+link in the table below for an inline player.)_
+
+| Demo | What it shows | Hosted |
+|---|---|---|
+| **Marketing website** | Full scroll: hero → how it works → coverage → pricing → CTA | _(add link)_ |
