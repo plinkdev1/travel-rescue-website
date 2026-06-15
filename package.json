@@ -1,9 +1,10 @@
 {
   "name": "@travel-rescue/website",
-  "version": "0.4.0",
+  "version": "0.5.0",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "type": "module",
-  "description": "Travel Rescue \u2014 brandable marketing landing site. Static SPA, white-label.",
+  "description": "Travel Rescue — brandable marketing landing site. Static SPA, white-label.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
