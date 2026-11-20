@@ -3,6 +3,10 @@
 All notable changes to **Travel Rescue — Website**. Format follows
 [Keep a Changelog](https://keepachangelog.com/); versioning is [SemVer](https://semver.org/).
 
+## [0.5.2] — 2026-11-20
+
+Security — `npm audit fix` across the Vite toolchain (`vite`, `postcss`, `nanoid`, `browserslist`, `source-map-js` and related): all open advisories (5–7 high) → **0**. Lockfile-only change; production build verified.
+
 ## [0.5.0] — 2026-06-15
 
 Licensing & ownership: proprietary **LICENSE** (vendor-retained IP + perpetual client license), **docs/OWNERSHIP.md** handover statement, and a README “Ownership & license” section. Placeholders ([Developer]/[Client]) to fill at handover.
