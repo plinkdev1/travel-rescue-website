@@ -3,3 +3,6 @@ dist/
 .DS_Store
 *.log
 /releases/
+
+# Full-resolution source images (the originals also live in the Figma file)
+/brand-source/

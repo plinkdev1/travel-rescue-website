@@ -17,6 +17,13 @@ A fast, static, **fully config-driven** marketing site — rebrand the whole pag
 
 ---
 
+
+> **December 2026 rebuild.** The site was rebuilt from scratch in a modern commerce-theme style,
+> as two editions from one code base: `npm run build` writes `dist/travel-rescue/` and
+> `dist/rebound/`, each a single `index.html` plus `img/` that opens straight from disk.
+> Design brief: [`docs/DESIGN-BRIEF.md`](docs/DESIGN-BRIEF.md). Brand files: `src/brands/`.
+> The sections below describe the previous version and are being rewritten (task W21.8).
+
 ## Screenshots
 
 | Hero · rating, search & trust chips | How it works |
