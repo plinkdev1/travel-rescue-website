@@ -28,6 +28,12 @@ export const travelRescue: Brand = {
     displayStretch: "125%",
     displayWeight: 800,
   },
+  offer: {
+    badge: "• 10% off your first kit • Code RESCUE10 ",
+    title: "10% off your first kit",
+    body: "Use the code at checkout in the app. Valid on any kit, any size, in every city we serve — once per traveller.",
+    code: "RESCUE10",
+  },
   announcement: "Lost luggage? A kit in under 20 minutes — pickup or delivery",
   email: "hello@travelrescue.example",
 };

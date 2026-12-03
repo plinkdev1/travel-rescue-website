@@ -42,5 +42,7 @@ export type Brand = {
     displayWeight: number;
   };
   announcement: string;
+  /** The offer on the hero's spinning badge. */
+  offer: { badge: string; title: string; body: string; code: string };
   email: string;
 };

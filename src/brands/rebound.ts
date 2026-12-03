@@ -28,6 +28,12 @@ export const rebound: Brand = {
     displayStretch: "100%",
     displayWeight: 900,
   },
+  offer: {
+    badge: "• 10% off your first kit • Code REBOUND10 ",
+    title: "10% off your first kit",
+    body: "Use the code at checkout in the app. Valid on any kit, any size, in every city we serve — once per traveller.",
+    code: "REBOUND10",
+  },
   announcement: "Lost your bag? A rescue kit in under 20 minutes — pickup or delivery",
   email: "hello@rebound.example",
 };

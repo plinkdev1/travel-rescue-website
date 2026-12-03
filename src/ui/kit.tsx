@@ -1,8 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Icon, type IconName } from "./Icon";
 
 /** Is the visitor asking for less motion? */
 export const prefersReducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+// (Used for the big movements only: parallax, scroll-driven colour and slide timers.
+// The marquees and spinning badges keep running, slower — see index.css.)
 
 /** Pill link or button. `href` makes it a link. */
 export function Pill({
@@ -71,9 +74,9 @@ export function Reveal({ children, delay = 0, className = "", as: Tag = "div" }:
 }
 
 /** Endless horizontal text, outlined or filled. */
-export function Marquee({ items, outline = true, speed = 40, className = "" }: { items: string[]; outline?: boolean; speed?: number; className?: string }) {
+export function Marquee({ items, outline = true, speed = 40, className = "", reverse = false }: { items: string[]; outline?: boolean; speed?: number; className?: string; reverse?: boolean }) {
   const row = (hidden: boolean) => (
-    <div className="marquee-track flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden} style={{ animationDuration: `${speed}s` }}>
+    <div className="marquee-track flex shrink-0 items-center gap-10 pr-10" aria-hidden={hidden} style={{ animationDuration: `${speed}s`, animationDirection: reverse ? "reverse" : "normal" }}>
       {items.map((t, i) => (
         <span key={i} className="flex items-center gap-10">
           <span className={`display whitespace-nowrap text-[clamp(44px,7vw,104px)] leading-none ${outline ? "text-outline" : "text-ink/15"}`}>{t}</span>
@@ -91,11 +94,11 @@ export function Marquee({ items, outline = true, speed = 40, className = "" }: {
 }
 
 /** Text running round a circle, turning slowly. */
-export function RotatingBadge({ text, size = 120, dark = false, className = "" }: { text: string; size?: number; dark?: boolean; className?: string }) {
+export function RotatingBadge({ text, size = 120, dark = false, className = "", center, onClick, label }: { text: string; size?: number; dark?: boolean; className?: string; center?: React.ReactNode; onClick?: () => void; label?: string }) {
   const id = React.useId().replace(/:/g, "");
-  return (
-    <div className={`relative ${className}`} style={{ width: size, height: size }} aria-hidden>
-      <svg viewBox="0 0 120 120" className="spin-slow h-full w-full">
+  const ring = (
+    <>
+      <svg viewBox="0 0 120 120" className="spin-slow badge-spin h-full w-full">
         <defs>
           <path id={id} d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
         </defs>
@@ -105,10 +108,25 @@ export function RotatingBadge({ text, size = 120, dark = false, className = "" }
         </text>
       </svg>
       <div className="absolute inset-0 m-auto flex items-center justify-center">
-        <span className={`h-11 w-11 rounded-full border ${dark ? "border-white/50" : "border-ink/40"} flex items-center justify-center`}>
-          <span className={`h-5 w-5 rounded-full border border-dashed ${dark ? "border-white/60" : "border-ink/50"}`} />
-        </span>
+        {center ?? (
+          <span className={`flex h-11 w-11 items-center justify-center rounded-full border ${dark ? "border-white/50" : "border-ink/40"}`}>
+            <span className={`h-5 w-5 rounded-full border border-dashed ${dark ? "border-white/60" : "border-ink/50"}`} />
+          </span>
+        )}
       </div>
+    </>
+  );
+  // A badge that carries an offer is a button: it spins faster under the pointer and opens the offer.
+  if (onClick) {
+    return (
+      <button type="button" onClick={onClick} aria-label={label ?? text} className={`badge-button group relative rounded-full transition-transform duration-500 hover:scale-105 ${className}`} style={{ width: size, height: size }}>
+        {ring}
+      </button>
+    );
+  }
+  return (
+    <div className={`relative ${className}`} style={{ width: size, height: size }} aria-hidden>
+      {ring}
     </div>
   );
 }
@@ -147,26 +165,29 @@ function useDialog(open: boolean, onClose: () => void) {
 export function Modal({ open, onClose, label, children, wide = false }: { open: boolean; onClose: () => void; label: string; children: React.ReactNode; wide?: boolean }) {
   const ref = useDialog(open, onClose);
   if (!open) return null;
-  return (
+  // Rendered on <body>, so a transformed parent (a spinning badge, a card) cannot trap it.
+  return createPortal(
     <div className="fixed inset-0 z-[80] flex items-center justify-center p-4 fade-in" onMouseDown={(e) => e.target === e.currentTarget && onClose()} style={{ background: "rgba(10,10,10,.55)" }}>
       <div ref={ref} role="dialog" aria-modal="true" aria-label={label} className={`pop-in relative max-h-[92vh] w-full overflow-y-auto rounded-[28px] bg-sheet shadow-2xl ${wide ? "max-w-5xl" : "max-w-md"}`}>
         <RoundButton icon="close" label="Close" onClick={onClose} className="absolute right-4 top-4 z-10" size={40} />
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
 /** A panel sliding in from the left. */
 export function Drawer({ open, onClose, label, children }: { open: boolean; onClose: () => void; label: string; children: React.ReactNode }) {
   const ref = useDialog(open, onClose);
-  return (
+  return createPortal(
     <div className={`fixed inset-0 z-[70] transition ${open ? "visible" : "invisible"}`} aria-hidden={!open}>
       <div className={`absolute inset-0 bg-black/50 transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`} onClick={onClose} />
       <div ref={ref} role="dialog" aria-modal="true" aria-label={label} className={`absolute inset-y-3 left-3 flex w-[min(520px,calc(100%-24px))] flex-col rounded-[28px] bg-paper shadow-2xl transition-transform duration-500 ease-[cubic-bezier(.2,.8,.2,1)] ${open ? "translate-x-0" : "-translate-x-[110%]"}`}>
         {open ? children : null}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

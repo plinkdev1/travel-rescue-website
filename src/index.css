@@ -28,6 +28,7 @@ img { display: block; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-100%); } }
 .spin-slow { animation: spin 22s linear infinite; }
+.badge-button:hover .badge-spin, .badge-button:focus-visible .badge-spin { animation-duration: 6s; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .kenburns { animation: kenburns 9s ease-out forwards; }
 @keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
@@ -41,7 +42,11 @@ img { display: block; }
 @keyframes rise { from { opacity: 0; transform: translateY(40px); } }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Big movements stop: slide-ins, zooms, parallax, smooth scrolling. */
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .kenburns, .rise, .pop-in, .slide-word, .fade-in { animation: none !important; }
+  /* Gentle ambient loops keep going, slower — they carry the brand's feel. */
+  .marquee-track { animation-duration: 120s !important; }
+  .spin-slow { animation-duration: 40s; }
 }

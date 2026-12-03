@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { brand } from "../brands";
 import { contents, floating, heroSlides, img, kits, marquee, money, N_BRAND, reviews, social, statement, steps, type Kit } from "../content";
 import { Icon } from "../ui/Icon";
-import { Marquee, Pill, prefersReducedMotion, Reveal, RotatingBadge, RoundButton, useScrollProgress } from "../ui/kit";
+import { Marquee, Modal, Pill, prefersReducedMotion, Reveal, RotatingBadge, RoundButton, useScrollProgress } from "../ui/kit";
 import { useSite } from "./Chrome";
 
 /** Move through `count` slides on a timer that pauses on hover and stops under reduced motion. */
@@ -15,6 +15,44 @@ function useCarousel(count: number, ms: number) {
     return () => window.clearInterval(t);
   }, [paused, count, ms]);
   return { i, go: (n: number) => setI(((n % count) + count) % count), paused, setPaused };
+}
+
+/* ── The hero's spinning offer badge ─────────────────────────────────────── */
+
+function OfferBadge() {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(brand.offer.code);
+      setCopied(true);
+    } catch {
+      setCopied(false); // clipboard blocked (opened from disk): the code stays visible to copy by hand
+    }
+  };
+  return (
+    <>
+      <RotatingBadge
+        text={brand.offer.badge}
+        size={120}
+        onClick={() => setOpen(true)}
+        label={`${brand.offer.title} — see the offer`}
+        center={<span className="display flex h-12 w-12 items-center justify-center rounded-full bg-accent text-[22px] leading-none text-accentInk shadow-lg">%</span>}
+      />
+      <Modal open={open} onClose={() => { setOpen(false); setCopied(false); }} label={brand.offer.title}>
+        <div className="p-8 pt-12 text-center">
+          <span className="display mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-accent text-[30px] text-accentInk">%</span>
+          <p className="display mt-5 text-[28px] leading-tight">{brand.offer.title}</p>
+          <p className="mt-3 text-sm text-muted">{brand.offer.body}</p>
+          <div className="mt-6 flex items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-ink/30 p-2 pl-5">
+            <span className="mono text-lg tracking-widest">{brand.offer.code}</span>
+            <Pill className="h-11 px-5" onClick={copy}>{copied ? "Copied" : "Copy code"}</Pill>
+          </div>
+          <Pill href="#/kits/comfort" variant="outline" arrow className="mt-3 w-full">Choose a kit</Pill>
+        </div>
+      </Modal>
+    </>
+  );
 }
 
 /* ── Hero ────────────────────────────────────────────────────────────────── */
@@ -38,7 +76,7 @@ export function Hero() {
         {/* The notch the badge sits in */}
         <div className="pointer-events-none absolute -top-px left-1/2 z-10 h-[86px] w-[178px] -translate-x-1/2 rounded-b-full bg-paper sm:h-[96px] sm:w-[198px]" />
         <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-[18%]">
-          <RotatingBadge text="• Ready in 20 minutes • Return anywhere " size={120} />
+          <OfferBadge />
         </div>
         <div className="relative h-[clamp(460px,72vh,760px)] overflow-hidden rounded-panel bg-night">
           {heroSlides.map((s, n) => (
@@ -123,43 +161,70 @@ export function KitShelf({ title = "Every kit, item by item" }: { title?: string
   const { quickView, add } = useSite();
   const track = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
+  const [hover, setHover] = useState(false);
   const shelf = [...kits, ...kits.map((k) => ({ ...k, variant: true }))] as (Kit & { variant?: boolean })[];
   const update = () => {
     const t = track.current;
     if (!t) return;
     setEdge({ start: t.scrollLeft < 8, end: t.scrollLeft + t.clientWidth > t.scrollWidth - 8 });
   };
-  const scroll = (dir: number) => track.current?.scrollBy({ left: dir * (track.current.clientWidth * 0.8), behavior: "smooth" });
+  /** One card's width plus the gap: how far a step moves. */
+  const step = () => {
+    const t = track.current;
+    const card = t?.firstElementChild as HTMLElement | null;
+    return card ? card.offsetWidth + 16 : 300;
+  };
+  const scroll = (dir: number) => {
+    const t = track.current;
+    if (!t) return;
+    // At the end, the next step goes back to the first card — the shelf loops.
+    if (dir > 0 && t.scrollLeft + t.clientWidth > t.scrollWidth - 8) t.scrollTo({ left: 0, behavior: "smooth" });
+    else t.scrollBy({ left: dir * step(), behavior: "smooth" });
+  };
+  // Advance on its own every few seconds; stop while the pointer or focus is on it.
+  useEffect(() => {
+    if (hover) return;
+    const timer = window.setInterval(() => scroll(1), 4200);
+    return () => window.clearInterval(timer);
+  }, [hover]);
   return (
     <section className="bg-sheet py-16 sm:py-20">
       <div className="site">
         <div className="mb-10 flex items-end justify-between gap-4">
           <Reveal><h2 className="display text-[clamp(30px,4vw,56px)] leading-[1]">{title}</h2></Reveal>
-          <div className="hidden gap-2 sm:flex">
-            <button type="button" aria-label="Scroll left" disabled={edge.start} onClick={() => scroll(-1)} className="flex h-10 w-14 items-center justify-center rounded-full border border-line transition enabled:hover:bg-ink enabled:hover:text-white disabled:opacity-30"><Icon name="left" size={18} /></button>
-            <button type="button" aria-label="Scroll right" disabled={edge.end} onClick={() => scroll(1)} className="flex h-10 w-14 items-center justify-center rounded-full bg-ink text-white transition hover:bg-accent disabled:opacity-30"><Icon name="right" size={18} /></button>
+          <div className="flex gap-2">
+            <button type="button" aria-label="Previous kits" disabled={edge.start} onClick={() => scroll(-1)} className="flex h-10 w-14 items-center justify-center rounded-full border border-line transition enabled:hover:bg-ink enabled:hover:text-white disabled:opacity-30"><Icon name="left" size={18} /></button>
+            <button type="button" aria-label="Next kits" onClick={() => scroll(1)} className="flex h-10 w-14 items-center justify-center rounded-full bg-ink text-white transition hover:bg-accent"><Icon name="right" size={18} /></button>
           </div>
         </div>
-      </div>
-      <div ref={track} onScroll={update} className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4" style={{ paddingInline: "max(16px, calc((100vw - 1320px) / 2 + clamp(16px, 4vw, 48px)))", scrollPaddingInline: "max(16px, calc((100vw - 1320px) / 2 + clamp(16px, 4vw, 48px)))" }}>
-        {shelf.map((k, n) => (
-          <article key={`${k.slug}-${n}`} className="group relative w-[78vw] shrink-0 snap-start rounded-panel bg-mist p-6 text-center sm:w-[300px]">
-            <p className="text-[13px] text-muted">{k.variant ? "Return-anywhere edition" : k.line}</p>
-            <a href={`#/kits/${k.slug}`} className="mt-1 block font-semibold hover:underline">{k.name}</a>
-            <p className="mt-1 font-semibold">{money(k.pricePerDay)} / day</p>
-            <div className="relative my-4 aspect-square">
-              <img src={img(k.variant ? "kit-flatlay" : `${k.image}-cut`, true)} alt={k.name} loading="lazy" className={`h-full w-full rounded-2xl transition duration-700 group-hover:scale-[1.04] ${k.variant ? "object-cover" : "object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,.12)]"}`} />
-              <div className="absolute inset-x-0 bottom-3 flex justify-center gap-2 opacity-100 transition duration-300 sm:translate-y-3 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100">
-                <RoundButton icon="bag" label={`Add ${k.name}, size M, 2 days`} tone="dark" size={42} onClick={() => add({ slug: k.slug, size: "M", days: 2 })} />
-                <RoundButton icon="eye" label={`Quick view ${k.name}`} tone="dark" size={42} onClick={() => quickView(k)} />
+        <div
+          ref={track}
+          onScroll={update}
+          onMouseEnter={() => setHover(true)}
+          onMouseLeave={() => setHover(false)}
+          onFocus={() => setHover(true)}
+          onBlur={() => setHover(false)}
+          className="no-scrollbar -mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth px-1 pb-4"
+        >
+          {shelf.map((k, n) => (
+            <article key={`${k.slug}-${n}`} className="group relative w-[82%] shrink-0 snap-start rounded-panel bg-mist p-6 text-center sm:w-[calc((100%-16px)/2)] lg:w-[calc((100%-48px)/4)]">
+              <p className="text-[13px] text-muted">{k.variant ? "What's inside" : k.line}</p>
+              <a href={`#/kits/${k.slug}`} className="mt-1 block font-semibold hover:underline">{k.name}</a>
+              <p className="mt-1 font-semibold">{money(k.pricePerDay)} / day</p>
+              <div className="relative my-4 aspect-square">
+                <img src={img(k.variant ? "kit-flatlay" : `${k.image}-cut`, true)} alt={k.name} loading="lazy" className={`h-full w-full rounded-2xl transition duration-700 group-hover:scale-[1.04] ${k.variant ? "object-cover" : "object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,.12)]"}`} />
+                <div className="absolute inset-x-0 bottom-3 flex justify-center gap-2 opacity-100 transition duration-300 sm:translate-y-3 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100">
+                  <RoundButton icon="bag" label={`Add ${k.name}, size M, 2 days`} tone="dark" size={42} onClick={() => add({ slug: k.slug, size: "M", days: 2 })} />
+                  <RoundButton icon="eye" label={`Quick view ${k.name}`} tone="dark" size={42} onClick={() => quickView(k)} />
+                </div>
               </div>
-            </div>
-            <span className="inline-flex rounded-md bg-accent px-2 py-0.5 text-xs font-semibold text-accentInk">{n % 3 === 1 ? "Most chosen" : "Ready today"}</span>
-            <div className="mt-4 flex justify-center gap-2">
-              {k.sizes.map((s) => <span key={s} className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-sheet text-xs font-semibold">{s}</span>)}
-            </div>
-          </article>
-        ))}
+              <span className="inline-flex rounded-md bg-accent px-2 py-0.5 text-xs font-semibold text-accentInk">{n % 3 === 1 ? "Most chosen" : "Ready today"}</span>
+              <div className="mt-4 flex justify-center gap-2">
+                {k.sizes.map((s) => <span key={s} className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-sheet text-xs font-semibold">{s}</span>)}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -214,8 +279,8 @@ export function Statement() {
         <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-2 lg:justify-center">
           {contents.map((c, n) => (
             <Reveal key={c.label} delay={n * 50}>
-              <div className="flex w-[124px] shrink-0 flex-col items-center gap-3 rounded-[22px] border border-line bg-sheet p-3 pb-4 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-                <span className="flex h-20 w-full items-center justify-center rounded-2xl bg-mist"><Icon name={c.icon} size={34} stroke={1.3} /></span>
+              <div className="group flex w-[132px] shrink-0 flex-col items-center gap-3 overflow-hidden rounded-[22px] border border-line bg-sheet p-2.5 pb-4 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <img src={`./img/icons/${c.image}.webp`} alt="" loading="lazy" className="aspect-square w-full rounded-2xl object-cover transition duration-500 group-hover:scale-105" />
                 <span className="text-sm font-medium">{c.label}</span>
               </div>
             </Reveal>
@@ -421,14 +486,14 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      <div className="mt-10 overflow-hidden"><Marquee items={marquee} /></div>
+      <div className="mt-10 overflow-hidden pb-6"><Marquee items={marquee} /></div>
       <KitCards />
       <KitShelf />
       <FloatingBand />
       <Statement />
       <PromoCards />
       <StepsSlider />
-      <div className="bg-sheet py-10"><Marquee items={[`${N_BRAND} kits`, "Sealed at the hub", "Checked at every handover"]} speed={55} /></div>
+      <div className="bg-sheet py-10"><Marquee items={[`${N_BRAND} kits`, "Sealed at the hub", "Checked at every handover"]} speed={55} reverse /></div>
       <KitPickerBand />
       <Reviews />
       <SocialWall />

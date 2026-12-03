@@ -196,15 +196,15 @@ export const heroSlides = [
 
 export const marquee = ["Ready in 20 minutes", "Return anywhere", "Deposit protected", "Sealed and clean", "Pickup or delivery"];
 
-export const contents: { icon: IconKey; label: string }[] = [
-  { icon: "shirt", label: "Outfits" },
-  { icon: "shoe", label: "Shoes" },
-  { icon: "drop", label: "Toiletries" },
-  { icon: "plug", label: "Adapters" },
-  { icon: "bag", label: "Bags" },
-  { icon: "seal", label: "Sealed" },
-  { icon: "leaf", label: "Reused" },
-  { icon: "lock", label: "Lockers" },
+export const contents: { image: string; label: string }[] = [
+  { image: "shirt", label: "Outfits" },
+  { image: "shoe", label: "Shoes" },
+  { image: "toiletries", label: "Toiletries" },
+  { image: "adapter", label: "Adapters" },
+  { image: "bag", label: "Bags" },
+  { image: "seal", label: "Sealed" },
+  { image: "reused", label: "Reused" },
+  { image: "locker", label: "Lockers" },
 ];
 
 export const statement = `${N} turns the worst moment of a trip into a short detour: a clean, sealed kit with everything you lost, waiting at a café, a hotel or a locker around the corner — or brought to your door — and returned anywhere when your bag turns up.`;
