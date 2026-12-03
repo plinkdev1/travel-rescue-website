@@ -1,98 +1,144 @@
 <div align="center">
 
-# 🌐 Travel Rescue — Website
+<img src="./docs/brand/readme-banner.jpg" alt="Travel Rescue — One storefront, two brands" width="100%" />
 
-**The brandable marketing landing site** for the Travel Rescue platform.
+# Travel Rescue · Marketing website
 
-![Type](https://img.shields.io/badge/type-marketing%20site-4F46E5)
-![Stack](https://img.shields.io/badge/stack-Vite%20%2B%20React%20%2B%20TS-000020)
-![Styling](https://img.shields.io/badge/styling-Tailwind-38BDF8)
-![White-label](https://img.shields.io/badge/white--label-1%20config%20file-7A5AF8)
-![Build](https://img.shields.io/badge/build-passing-1E8A5F)
-![License](https://img.shields.io/badge/license-Proprietary-16161A)
+**A commerce-theme website: kits, how it works, partners, cities, story, FAQ and legal — built once, branded twice.**
 
-A fast, static, **fully config-driven** marketing site — rebrand the whole page from one file.
+![version](https://img.shields.io/badge/version-0.6.0--dev.7-FF5A1F)
+![status](https://img.shields.io/badge/status-proof%20of%20concept-141414)
+![role](https://img.shields.io/badge/role-Vite%20%C2%B7%20two%20editions-6B6862)
+![backend tests](https://img.shields.io/badge/backend%20tests-279%20tests-1E8A5F)
 
 </div>
 
----
+> [!NOTE]
+> **This is a proof of concept**, built end to end by one developer to show product and
+> engineering range: 8 apps on one real-time backend, white-label from day one, in
+> two brand editions. It is not a launched company. Cities, prices, reviews and brands on
+> screen are samples; payments are simulated.
 
+## The idea in one minute
 
-> **December 2026 rebuild.** The site was rebuilt from scratch in a modern commerce-theme style,
-> as two editions from one code base: `npm run build` writes `dist/travel-rescue/` and
-> `dist/rebound/`, each a single `index.html` plus `img/` that opens straight from disk.
-> Design brief: [`docs/DESIGN-BRIEF.md`](docs/DESIGN-BRIEF.md). Brand files: `src/brands/`.
-> The sections below describe the previous version and are being rewritten (task W21.8).
+**The problem.** Millions of bags go astray every year, and the traveller standing at an
+empty carousel has the same problem every time: nothing to wear tonight, nothing to brush
+their teeth with, and a day of shopping ahead of them. The cause varies — the airline lost
+it, it was stolen while they looked the other way, it went over the side of a boat — the
+moment doesn't.
 
-## Screenshots
+**The answer.** A sealed, ready-packed rescue kit — clothes in their size, new toiletries,
+a charger, a bag — waiting at a café, hotel or locker nearby, or delivered, in about twenty
+minutes. When the luggage turns up, they reseal the kit and drop it at any point and the
+deposit comes back. Or they keep it and pay its full value. Nobody has to decide at the
+worst moment of their trip.
 
-| Hero · rating, search & trust chips | How it works |
+**Why it can work.** Brands pay for a place in the kits, tier by tier — a captive,
+high-intent customer opening their product at exactly the moment they need it. And the hard
+part, a network of lockers and partner shops in every city, already exists: a luggage-storage
+network could carry the kits on shelves it already has, for the same travellers.
+
+## What this repository is
+
+The marketing website, built once and branded twice. It follows the conventions of a modern
+commerce theme — a hero carousel with a spinning offer badge, showroom kit cards, a product
+shelf, a kit page with a sticky booking bar, quick view, a booking drawer — adapted to a
+product that is rented, sealed and returned rather than bought.
+
+`VITE_BRAND` picks the edition: **Travel Rescue** (wide Archivo type, signal orange) or
+**Rebound** (Hanken Grotesk, indigo). Colours, type, logo, offer code and copy all come from
+one brand file; no component knows which edition it is in.
+
+## Screens
+
+| Home — Travel Rescue | Four kit tiers |
 |:---:|:---:|
-| <img src="./docs/screenshots/01-hero.png" width="420" /> | <img src="./docs/screenshots/02-how-it-works.png" width="420" /> |
-| **Kit tiers & pricing** | **Delivery callout** |
-| <img src="./docs/screenshots/03-kits.png" width="420" /> | <img src="./docs/screenshots/04-delivery.png" width="420" /> |
-| **City directory** | **FAQ** |
-| <img src="./docs/screenshots/05-cities.png" width="420" /> | <img src="./docs/screenshots/06-faq.png" width="420" /> |
+| <img src="./docs/screenshots/01-home.png" width="420" alt="Home page with hero carousel and spinning offer badge" /> | <img src="./docs/screenshots/02-kit-cards.png" width="420" alt="Four showroom cards: Essentials, Comfort, Premium, Luxury" /> |
+| **Every kit, item by item** | **Kit page** |
+| <img src="./docs/screenshots/03-kit-shelf.png" width="420" alt="Product shelf with four kits" /> | <img src="./docs/screenshots/04-kit-page.png" width="420" alt="Luxury Kit page with gallery and booking" /> |
+| **Home — Rebound** | **How it works — Rebound** |
+| <img src="./docs/screenshots/05-rebound-home.png" width="420" alt="Rebound edition home page" /> | <img src="./docs/screenshots/06-rebound-how.png" width="420" alt="Rebound how-it-works page" /> |
 
-> Full-page capture: [`docs/screenshots/07-full.png`](docs/screenshots/07-full.png).
+| Phone · home | Phone · kit | Phone · terms |
+|:---:|:---:|:---:|
+| <img src="./docs/screenshots/07-phone-home.png" width="230" alt="Home page on a phone" /> | <img src="./docs/screenshots/08-phone-kit.png" width="230" alt="Kit page on a phone, Rebound" /> | <img src="./docs/screenshots/09-phone-legal.png" width="230" alt="Terms of rental on a phone" /> |
 
-## What's on the page
+## What is in it
 
-A complete conversion landing page: a **search hero** (rating chip + location/dates + trust chips), a
-**live-reviews** strip, an **"as featured in" press** row, **how-it-works** (3 steps), a **kit-tiers pricing**
-section (Essentials/Comfort/Premium, item-by-item), a **delivery** callout, a **coverage** stats band, an
-**app-download** section, a **value-pillars** grid, a brand-clean **comparison table**, a **host/partner**
-band (incl. the phone-less walk-in story), a **city directory by region**, an FAQ accordion, a closing
-**call-to-action** band, and a rich multi-column footer.
+- **Pages:** home, a page per kit (Essentials, Comfort, Premium, Luxury), how it works, partners,
+  cities, story, contact, FAQ, account, privacy, terms of rental, cookies, and a 404.
+- **Motion:** hero crossfade with a slow zoom, counter-running outlined marquees, a spinning
+  offer badge set in a cut-out of the hero photo, a shelf that advances on its own and pauses
+  under the pointer, words that fill in as you scroll, drifting photos on a dark band.
+  With *reduce motion* on, the big movements stop and the ambient loops slow down.
+- **Imagery:** every photo, product shot and 3D icon was generated for this project in Figma —
+  no stock, no third-party brand. Payment marks in the footer are the schemes' own (licences in
+  [`public/pay/LICENSES.md`](./public/pay/LICENSES.md)).
+- **Checked:** no sideways overflow at 320, 360, 375, 390, 414 or 430 px on any page of either
+  edition, no console errors, keyboard focus kept inside dialogs, every control labelled.
 
-## Run / build
+## Run it
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # static site → dist/  (deploy to Netlify / Vercel / S3 / GitHub Pages / any CDN)
+npm run dev               # Travel Rescue at http://localhost:5173
+npm run dev:rebound       # Rebound
+npm run build             # both editions → dist/travel-rescue and dist/rebound
+npm run typecheck
 ```
 
-## Rebrand (≈10 minutes)
+Each build is a single `index.html` with its images beside it, so it opens straight from disk
+— no server needed to review it.
 
-1. **`src/branding.config.ts`** — brand name, nav, hero copy + metrics, reviews, the 3 steps, delivery/app
-   sections, value pillars, comparison rows, host band, cities-by-region, FAQs, footer. **All copy lives here.**
-2. **`tailwind.config.js`** — brand colours (`brand`, `branddark`, `brandsoft`, `accent`, …).
-3. **`public/`** — drop a logo and set `logoSrc`; favicon + social image as needed.
+Where things live: brand files in [`src/brands/`](./src/brands), copy and kit data in
+[`src/content.ts`](./src/content.ts), shared UI in [`src/ui/`](./src/ui), page sections in
+[`src/sections/`](./src/sections), the design brief in [`docs/DESIGN-BRIEF.md`](./docs/DESIGN-BRIEF.md).
 
-No section component needs editing — `src/App.tsx` renders entirely from the config.
+## The platform
 
-## Design notes
+One Convex backend, owned by [travel-rescue-customer](https://github.com/plinkdev1/travel-rescue-customer), and the
+apps around it. Each app is its own repository and talks to the backend through one typed
+API file generated from the backend (261 public functions).
 
-Modern marketplace-landing layout (search hero, trust metrics, social proof, comparison). It is an
-**original, brand-clean design** — no third-party logos, screenshots or trademarked copy. Sample
-cities/prices/reviews are placeholders.
+| Repository | For | Built with | What it does |
+|---|---|---|---|
+| [travel-rescue-customer](https://github.com/plinkdev1/travel-rescue-customer) | Travellers | Expo (iOS · Android · web) | customer app + backend |
+| [travel-rescue-partner](https://github.com/plinkdev1/travel-rescue-partner) | Rescue points: spot owners, agents, hosts | Expo (mobile) | rescue points |
+| [travel-rescue-driver](https://github.com/plinkdev1/travel-rescue-driver) | Couriers | Expo (mobile) | delivery and returns |
+| [travel-rescue-servicer](https://github.com/plinkdev1/travel-rescue-servicer) | Service partners | Expo (mobile) | inspection and refurbishment |
+| [travel-rescue-admin](https://github.com/plinkdev1/travel-rescue-admin) | Operators and brand partners | Next.js (web) | Admin and brand console |
+| [travel-rescue-internal-ops](https://github.com/plinkdev1/travel-rescue-internal-ops) | Platform staff | Vite (web) | Internal operations console |
+| [travel-rescue-operator-toolkit](https://github.com/plinkdev1/travel-rescue-operator-toolkit) | New operators | Vite (web) | Operator toolkit |
+| **travel-rescue-website** (this repo) | Visitors | Vite (web) | two editions |
 
-## License
+The same apps ship as a second brand, **Rebound**, in
+[rebound-ecosystem-bundle](https://github.com/plinkdev1/rebound-ecosystem-bundle); everything visual comes from the
+tenant's theme, so a new edition is configuration, not a fork. The whole family, with a
+screenshot tour of every surface, is in [travel-rescue-ecosystem](https://github.com/plinkdev1/travel-rescue-ecosystem).
 
-Proprietary — © 2026. Sample content; no third-party trademarks.
+## Where it stands
 
-## 🎥 Walkthrough
+What is verified:
 
-A screen recording of the main flows is committed at
-[`docs/videos/website-walkthrough.webm`](docs/videos/website-walkthrough.webm) (1.8M). GitHub shows a **View raw**
-download for `.webm` files — click through to download and play. _(Optional: host it on YouTube/Loom and paste the
-link in the table below for an inline player.)_
+- The backend's 279 tests in 58 files run in memory with `convex-test`, and the type
+  checker passes in every app.
+- Real browser journeys drive the customer, partner, driver, servicer and admin apps against a
+  local backend: sign in, invitations, hand-overs, deliveries, inspections, money actions.
+- Sign-in is real (Convex Auth): every function finds the caller from the session, never from
+  an argument; each app has its own sign-in; staff join by invitation only.
 
-| Demo | What it shows | Hosted |
-|---|---|---|
-| **Marketing website** | Full scroll: hero → how it works → coverage → pricing → CTA | _(add link)_ |
+What is not done yet, on purpose and in writing
+([audit](https://github.com/plinkdev1/travel-rescue-customer/blob/main/docs/AUDIT-2026-11.md)):
 
-## 📄 Ownership & license
+- **Payments are simulated.** Stripe Connect is the proposed provider, pending the owner's
+  decision; exactly one provider is ever active per operator.
+- **Third-party keys are obfuscated, not encrypted**, in the Integrations table. Real
+  encryption comes before any real key is stored.
+- Tenant separation and money handling are being hardened in the order the audit sets.
 
-Proprietary software. Intellectual property is **retained by [Developer]**; **[Client]** holds a
-**perpetual license** to run, modify, and deploy it (see [`LICENSE`](LICENSE)). Your deployment, data,
-keys, and branding are yours. The builder's involvement ends at handover; ongoing support is a separate,
-optional contract. Full statement: [`docs/OWNERSHIP.md`](docs/OWNERSHIP.md).
+## Ownership
 
-## Status & roadmap
-
-**marketing site — complete (static, config-driven)** (v0.5.1). Part of the Travel Rescue ecosystem — the full, canonical status register (what's shipped ecosystem-wide and the standards/hardening backlog) lives in **`travel-rescue-customer/ROADMAP.md`**.
-
-- **Shipped here:** conversion landing funnel — hero/search, trust metrics, how-it-works, tiers & pricing, coverage, FAQ, CTA, footer; SEO + a11y.
-- **Ahead (tracked centrally):** real auth, real payment capture, native mobile builds, and the trust/safety/compliance + testing/docs hardening backlog.
+© 2026 [plinkdev1](https://github.com/plinkdev1). All rights reserved. Shared for evaluation as a proof of concept;
+no licence to use, copy or deploy it is granted without written permission. Brand names inside
+the kits are fictional stand-ins. Payment-scheme and other third-party marks belong to their
+owners and appear only to show accepted payment methods.
