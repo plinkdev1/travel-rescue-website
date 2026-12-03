@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { brand } from "../brands";
 import { cities, footerColumns, img, kits, money, nav, N_BRAND, type Kit } from "../content";
 import { Icon } from "../ui/Icon";
@@ -398,8 +398,8 @@ export function Footer() {
               {sent ? <Icon name="check" size={16} stroke={2.4} /> : <span className="h-2 w-2 rounded-full bg-current" />}
             </button>
           </form>
-          <div className="mt-6 flex gap-4 text-ink/70">
-            {["Instagram", "TikTok", "YouTube", "LinkedIn"].map((s) => <span key={s} className="text-sm font-semibold">{s}</span>)}
+          <div className="mt-6 flex flex-wrap gap-2 text-ink/80">
+            {["Instagram", "TikTok", "YouTube", "LinkedIn"].map((s) => <span key={s} className="rounded-full border border-ink/15 px-3.5 py-1.5 text-[13px] font-semibold transition hover:border-ink hover:bg-ink hover:text-white">{s}</span>)}
           </div>
         </div>
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:pl-16">
@@ -415,15 +415,83 @@ export function Footer() {
           ))}
         </div>
       </div>
-      <div className="bg-sheet">
-        <div className="site flex flex-col items-center justify-between gap-3 py-5 text-[13px] text-ink/70 sm:flex-row">
-          <span className="flex items-center gap-1.5"><Icon name="pin" size={15} /> Portugal · EUR €</span>
-          <span>© 2026 {N_BRAND}. A proof of concept — sample content and figures.</span>
-          <span className="flex gap-2">
-            {["Cards", "Apple Pay", "Google Pay", "PayPal"].map((p) => <span key={p} className="rounded-md border border-line px-2 py-1 text-[11px] font-semibold">{p}</span>)}
-          </span>
+      <div className="site">
+        <div className="flex flex-col gap-6 border-t border-ink/10 pb-24 pt-7 lg:flex-row lg:pb-7 lg:items-center lg:justify-between">
+          <RegionPicker />
+          <div className="flex flex-col gap-2 text-[13px] text-ink/60 lg:items-center">
+            <span>© 2026 {N_BRAND} · A proof of concept — sample content and figures.</span>
+            <span className="flex flex-wrap gap-x-4 gap-y-1">
+              {[["Privacy", "#/faq"], ["Terms", "#/faq"], ["Cookies", "#/faq"], ["Contact", "#/contact"]].map(([l, h]) => (
+                <a key={l} href={h} className="underline-offset-4 transition hover:text-ink hover:underline">{l}</a>
+              ))}
+            </span>
+          </div>
+          <PaymentMarks />
         </div>
       </div>
     </footer>
+  );
+}
+
+/* ── Footer bottom bar pieces ────────────────────────────────────────────── */
+
+/**
+ * The ways to pay, as a matched row of tiles. Names only, set in one type: the card schemes
+ * and wallets license their artwork to merchants that actually accept them, and payments in
+ * this proof of concept are simulated. Swap in the official marks once a provider is live.
+ */
+const PAY: { name: string; cls: string; text: string }[] = [
+  { name: "Visa", text: "VISA", cls: "italic tracking-[0.06em]" },
+  { name: "Mastercard", text: "mastercard", cls: "lowercase tracking-tight" },
+  { name: "American Express", text: "AMEX", cls: "tracking-[0.12em]" },
+  { name: "Apple Pay", text: "Apple Pay", cls: "tracking-tight" },
+  { name: "Google Pay", text: "Google Pay", cls: "tracking-tight" },
+  { name: "PayPal", text: "PayPal", cls: "italic" },
+  { name: "MB WAY", text: "MB WAY", cls: "tracking-[0.04em]" },
+];
+
+function PaymentMarks() {
+  return (
+    <div className="flex flex-col gap-2 lg:items-end">
+      <span className="flex items-center gap-1.5 text-[12px] font-semibold text-ink/60"><Icon name="lock" size={14} stroke={2} /> Secure checkout in the app</span>
+      <ul className="flex flex-wrap gap-1.5" aria-label="Ways to pay">
+        {PAY.map((p) => (
+          <li key={p.name} title={p.name} className={`flex h-[30px] min-w-[50px] items-center justify-center rounded-[6px] border border-ink/10 bg-sheet px-2.5 text-[11px] font-extrabold text-ink shadow-[0_1px_2px_rgba(0,0,0,.05)] ${p.cls}`}>
+            <span aria-label={p.name}>{p.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Where we operate and the currency prices are shown in — opens the list of live cities. */
+function RegionPicker() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const off = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", off);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", off); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  const live = Object.values(cities).flat().filter((c) => c.status === "live");
+  return (
+    <div ref={ref} className="relative">
+      <button type="button" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)} className="inline-flex h-11 items-center gap-2 rounded-full border border-ink/15 bg-sheet pl-4 pr-3 text-[14px] font-semibold transition hover:border-ink/40">
+        <Icon name="globe" size={16} /> Portugal · EUR €
+        <span className={`transition-transform duration-300 ${open ? "rotate-90" : "-rotate-90"}`}><Icon name="right" size={14} stroke={2} /></span>
+      </button>
+      <div className={`absolute bottom-[calc(100%+10px)] left-0 z-30 w-[280px] origin-bottom-left rounded-[20px] bg-sheet p-5 shadow-2xl ring-1 ring-ink/5 transition duration-300 ${open ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"}`}>
+        <p className="text-[13px] font-semibold">Live in {live.length} cities</p>
+        <p className="mt-1 text-[12px] text-muted">Prices are shown in euros everywhere at launch.</p>
+        <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[13px]">
+          {live.slice(0, 10).map((c) => <li key={c.name} className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-accent" />{c.name}</li>)}
+        </ul>
+        <a href="#/cities" onClick={() => setOpen(false)} className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold underline-offset-4 hover:underline">Every city <Icon name="arrowDR" size={13} /></a>
+      </div>
+    </div>
   );
 }
