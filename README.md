@@ -6,8 +6,7 @@
 
 **A commerce-theme website: kits, how it works, partners, cities, story, FAQ and legal — built once, branded twice.**
 
-![version](https://img.shields.io/badge/version-0.6.0--dev.7-FF5A1F)
-![status](https://img.shields.io/badge/status-proof%20of%20concept-141414)
+![status](https://img.shields.io/badge/status-proof%20of%20concept-FF5A1F)
 ![role](https://img.shields.io/badge/role-Vite%20%C2%B7%20two%20editions-6B6862)
 ![backend tests](https://img.shields.io/badge/backend%20tests-279%20tests-1E8A5F)
 
