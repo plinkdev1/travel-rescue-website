@@ -55,6 +55,46 @@ function OfferBadge() {
   );
 }
 
+/* ── The cut-out the badge sits in ───────────────────────────────────────── */
+
+/** Badge diameter, gap round it, and the radius of the soft corners where the cut meets the photo. */
+const NOTCH = { badge: 120, gap: 4, fillet: 26 };
+
+/**
+ * A page-coloured cut-out in the top edge of the hero photo: a circle that keeps an even gap
+ * round the badge, joined to the edge by two rounded inverted corners so the photo seems to
+ * flow round it. The badge's centre sits on the photo's top edge.
+ */
+function BadgeNotch() {
+  const R = NOTCH.badge / 2 + NOTCH.gap; // cut radius
+  const r = NOTCH.fillet;
+  const xf = Math.sqrt((R + r) ** 2 - r ** 2); // where each soft corner meets the edge
+  const k = R / (R + r); // the two curves touch on the line between their centres
+  const tx = xf * k, ty = r * k;
+  const pad = 2; // overlap the photo's edge by a hair so no seam shows
+  const d = [
+    `M ${-xf - pad} ${-pad}`,
+    `L ${-xf} ${-pad} L ${-xf} 0`,
+    `A ${r} ${r} 0 0 1 ${-tx} ${ty}`,
+    `A ${R} ${R} 0 0 0 ${tx} ${ty}`,
+    `A ${r} ${r} 0 0 1 ${xf} 0`,
+    `L ${xf} ${-pad} L ${xf + pad} ${-pad} Z`,
+  ].join(" ");
+  const w = 2 * (xf + pad);
+  return (
+    <svg
+      aria-hidden
+      className="pointer-events-none absolute left-1/2 top-0 z-10 -translate-x-1/2"
+      width={w}
+      height={R + pad}
+      viewBox={`${-xf - pad} ${-pad} ${w} ${R + pad}`}
+      style={{ marginTop: -pad }}
+    >
+      <path d={d} style={{ fill: "var(--paper)" }} />
+    </svg>
+  );
+}
+
 /* ── Hero ────────────────────────────────────────────────────────────────── */
 
 export function Hero() {
@@ -62,7 +102,7 @@ export function Hero() {
   const slide = heroSlides[i];
   return (
     <section className="site pt-6 sm:pt-8">
-      <div className="mb-6 grid items-end gap-6 md:grid-cols-[1.3fr_1fr]">
+      <div className="mb-[76px] grid items-end gap-6 md:grid-cols-[1.3fr_1fr]">
         <h1 className="display rise text-[clamp(34px,5.4vw,76px)] uppercase leading-[0.95]">
           Lost your bags?
           <br />
@@ -73,9 +113,8 @@ export function Hero() {
         </p>
       </div>
       <div className="relative" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-        {/* The notch the badge sits in */}
-        <div className="pointer-events-none absolute -top-px left-1/2 z-10 h-[86px] w-[178px] -translate-x-1/2 rounded-b-full bg-paper sm:h-[96px] sm:w-[198px]" />
-        <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-[18%]">
+        <BadgeNotch />
+        <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2">
           <OfferBadge />
         </div>
         <div className="relative h-[clamp(460px,72vh,760px)] overflow-hidden rounded-panel bg-night">
