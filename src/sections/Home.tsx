@@ -153,6 +153,7 @@ const TONE: Record<Kit["tone"], string> = {
   accent: "from-[color-mix(in_srgb,var(--accent)_92%,transparent)]",
   stone: "from-[rgba(110,106,100,.9)]",
   night: "from-[rgba(15,15,15,.88)]",
+  cognac: "from-[rgba(112,66,32,.88)]",
 };
 
 export function KitCards() {
@@ -160,7 +161,7 @@ export function KitCards() {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <section className="sheet -mt-2 pb-8 pt-16 sm:pt-20">
-      <div className="site grid gap-5 md:grid-cols-3">
+      <div className="site grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {kits.map((k, n) => {
           const shown = open === k.slug;
           return (
@@ -170,7 +171,7 @@ export function KitCards() {
                 <div className={`absolute inset-0 bg-gradient-to-b ${TONE[k.tone]} via-transparent via-45% to-black/30`} />
                 <div className="relative p-7 sm:p-9">
                   <p className="mono text-xs uppercase tracking-widest text-white/80">{k.line}</p>
-                  <h3 className="display mt-2 text-[clamp(28px,2.6vw,40px)] uppercase leading-none text-white">{k.name.replace(" Kit", "")}</h3>
+                  <h3 className="display mt-2 text-[clamp(26px,2.3vw,34px)] uppercase leading-none text-white xl:text-[clamp(22px,1.9vw,32px)]">{k.name.replace(" Kit", "")}</h3>
                 </div>
                 <div className={`absolute inset-x-5 bottom-5 rounded-[22px] bg-sheet p-5 shadow-2xl transition duration-500 ease-[cubic-bezier(.2,.8,.2,1)] ${shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0"}`}>
                   <div className="flex items-start justify-between gap-3">
@@ -251,13 +252,13 @@ export function KitShelf({ title = "Every kit, item by item" }: { title?: string
               <a href={`#/kits/${k.slug}`} className="mt-1 block font-semibold hover:underline">{k.name}</a>
               <p className="mt-1 font-semibold">{money(k.pricePerDay)} / day</p>
               <div className="relative my-4 aspect-square">
-                <img src={img(k.variant ? "kit-flatlay" : `${k.image}-cut`, true)} alt={k.name} loading="lazy" className={`h-full w-full rounded-2xl transition duration-700 group-hover:scale-[1.04] ${k.variant ? "object-cover" : "object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,.12)]"}`} />
+                <img src={img(k.variant ? k.gallery[1] : `${k.image}-cut`, true)} alt={k.name} loading="lazy" className={`h-full w-full rounded-2xl transition duration-700 group-hover:scale-[1.04] ${k.variant ? "object-cover" : "object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,.12)]"}`} />
                 <div className="absolute inset-x-0 bottom-3 flex justify-center gap-2 opacity-100 transition duration-300 sm:translate-y-3 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100">
                   <RoundButton icon="bag" label={`Add ${k.name}, size M, 2 days`} tone="dark" size={42} onClick={() => add({ slug: k.slug, size: "M", days: 2 })} />
                   <RoundButton icon="eye" label={`Quick view ${k.name}`} tone="dark" size={42} onClick={() => quickView(k)} />
                 </div>
               </div>
-              <span className="inline-flex rounded-md bg-accent px-2 py-0.5 text-xs font-semibold text-accentInk">{n % 3 === 1 ? "Most chosen" : "Ready today"}</span>
+              <span className="inline-flex rounded-md bg-accent px-2 py-0.5 text-xs font-semibold text-accentInk">{k.variant ? "Packed list" : k.slug === "comfort" ? "Most chosen" : k.slug === "luxury" ? "New · Tier four" : "Ready today"}</span>
               <div className="mt-4 flex justify-center gap-2">
                 {k.sizes.map((s) => <span key={s} className="flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-sheet text-xs font-semibold">{s}</span>)}
               </div>
@@ -426,7 +427,7 @@ export function KitPickerBand() {
       <div className="site text-center">
         <Reveal>
           <h2 className="display mx-auto max-w-2xl text-[clamp(30px,4vw,56px)] leading-[1]">Choose the kit for your trip</h2>
-          <p className="mx-auto mt-4 max-w-xl text-ink/70">Three kits, four sizes, listed item by item. Pick the one that gets you to tomorrow — or to the end of the week.</p>
+          <p className="mx-auto mt-4 max-w-xl text-ink/70">Four kits, four sizes, listed item by item. Pick the one that gets you to tomorrow — or to the end of the week.</p>
         </Reveal>
         <div className="relative mt-10 flex min-h-[420px] items-center justify-center sm:min-h-[520px]">
           <p key={`w${i}`} className="display slide-word pointer-events-none absolute inset-x-0 top-[8%] select-none text-[clamp(64px,15vw,220px)] uppercase leading-none text-ink/[.13]" aria-hidden>{k.bigWord}</p>

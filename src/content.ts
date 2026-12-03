@@ -12,7 +12,7 @@ const N = brand.id === "rebound" ? "Rebound" : brand.name;
 export const img = (name: string, small = false) => `./img/${name}${small ? "-sm" : ""}.webp`;
 
 export type Kit = {
-  slug: "essentials" | "comfort" | "premium";
+  slug: "essentials" | "comfort" | "premium" | "luxury";
   name: string;
   line: string;
   pricePerDay: number;
@@ -28,7 +28,7 @@ export type Kit = {
   inside: string[];
   features: { icon: IconKey; label: string }[];
   specs: { tab: string; items: { title: string; body: string }[] }[];
-  tone: "accent" | "stone" | "night";
+  tone: "accent" | "stone" | "night" | "cognac";
 };
 
 export type IconKey = "clock" | "shield" | "swap" | "bag" | "shirt" | "shoe" | "plug" | "drop" | "map" | "truck" | "seal" | "star" | "lock" | "leaf" | "phone" | "chat";
@@ -186,6 +186,56 @@ export const kits: Kit[] = [
     ],
     tone: "night",
   },
+  {
+    slug: "luxury",
+    name: "Luxury Kit",
+    line: "Tier four",
+    pricePerDay: 69.95,
+    deposit: 290,
+    image: "kit-luxury",
+    cardImage: "social-hotel",
+    gallery: ["kit-luxury", "kit-luxury-flatlay", "social-hotel"],
+    bigWord: "Luxury",
+    blurb: "A leather weekender with tailored pieces, fine grooming and partner-brand designer wear.",
+    long: "Our own leather-and-canvas weekender, packed with pieces from our premium partner brands: tailored trousers and a shirt, a fine-knit layer, leather shoes, full-size grooming and a silk travel set — for the dinner, the board meeting or the wedding you won't miss.",
+    sizes: ["S", "M", "L", "XL"],
+    inside: ["Tailored trousers and shirt", "Fine-knit layer", "Leather shoes and trainers", "Full-size grooming set", "Silk sleep and travel set", "Leather weekender"],
+    features: [
+      { icon: "star", label: "Partner designer wear" },
+      { icon: "bag", label: "Leather weekender" },
+      { icon: "shield", label: "Concierge hand-over" },
+    ],
+    specs: [
+      {
+        tab: "Clothing & fit",
+        items: [
+          { title: "Tailored pieces", body: "Trousers and shirt cut by our premium partner brands" },
+          { title: "Fine-knit layer", body: "Merino or cashmere blend, packable" },
+          { title: "Two pairs of shoes", body: "Leather and minimal trainers, in your size" },
+          { title: "Fitted to you", body: "S to XL, and your shoe size when you book" },
+        ],
+      },
+      {
+        tab: "The bag",
+        items: [
+          { title: "Our own weekender", body: "Full-grain leather and canvas, brass hardware" },
+          { title: "Cabin-size", body: "Fits the overhead locker on every major airline" },
+          { title: "Keep it if you love it", body: "Buy the bag outright at the kit's fixed price" },
+          { title: "Brand partner edition", body: "Seasonal versions co-designed with partner houses" },
+        ],
+      },
+      {
+        tab: "Seal & return",
+        items: [
+          { title: "Tamper-evident seal", body: "The number is checked at every handover" },
+          { title: "Concierge hand-over", body: "At partner hotels, or delivered to your room" },
+          { title: "One-way returns", body: "Pick up in one city, return in another" },
+          { title: "Deposit back on return", body: "Released as soon as the kit is checked in" },
+        ],
+      },
+    ],
+    tone: "cognac",
+  },
 ];
 
 export const heroSlides = [
@@ -293,7 +343,7 @@ export const nav = [
 
 export const footerColumns = [
   { title: "Discover", links: [["Home", "#/"], ["How it works", "#/how-it-works"], ["Our story", "#/story"], ["Contact", "#/contact"], ["FAQ", "#/faq"]] },
-  { title: "Our kits", links: [["Essentials Kit", "#/kits/essentials"], ["Comfort Kit", "#/kits/comfort"], ["Premium Kit", "#/kits/premium"], ["Cities", "#/cities"]] },
+  { title: "Our kits", links: [["Essentials Kit", "#/kits/essentials"], ["Comfort Kit", "#/kits/comfort"], ["Premium Kit", "#/kits/premium"], ["Luxury Kit", "#/kits/luxury"], ["Cities", "#/cities"]] },
   { title: "Partners", links: [["Cafés and shops", "#/partners"], ["Hotels and hosts", "#/partners"], ["Couriers", "#/partners"], ["Lockers", "#/partners"]] },
 ];
 

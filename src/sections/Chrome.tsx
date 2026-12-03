@@ -445,18 +445,20 @@ export function Footer() {
 /* ── Footer bottom bar pieces ────────────────────────────────────────────── */
 
 /**
- * The ways to pay, as a matched row of tiles. Names only, set in one type: the card schemes
- * and wallets license their artwork to merchants that actually accept them, and payments in
- * this proof of concept are simulated. Swap in the official marks once a provider is live.
+ * The ways to pay, as the schemes' own marks on matched card tiles (licences in
+ * public/pay/LICENSES.md). Shown as accepted methods; a live tenant shows only what its one
+ * active payment provider accepts.
  */
-const PAY: { name: string; cls: string; text: string }[] = [
-  { name: "Visa", text: "VISA", cls: "italic tracking-[0.06em]" },
-  { name: "Mastercard", text: "mastercard", cls: "lowercase tracking-tight" },
-  { name: "American Express", text: "AMEX", cls: "tracking-[0.12em]" },
-  { name: "Apple Pay", text: "Apple Pay", cls: "tracking-tight" },
-  { name: "Google Pay", text: "Google Pay", cls: "tracking-tight" },
-  { name: "PayPal", text: "PayPal", cls: "italic" },
-  { name: "MB WAY", text: "MB WAY", cls: "tracking-[0.04em]" },
+const PAY: { name: string; file: string }[] = [
+  { name: "Visa", file: "visa" },
+  { name: "Mastercard", file: "mastercard" },
+  { name: "American Express", file: "amex" },
+  { name: "Maestro", file: "maestro" },
+  { name: "Apple Pay", file: "applepay" },
+  { name: "Google Pay", file: "googlepay" },
+  { name: "PayPal", file: "paypal" },
+  { name: "Klarna", file: "klarna" },
+  { name: "MB WAY", file: "mbway" },
 ];
 
 function PaymentMarks() {
@@ -465,8 +467,8 @@ function PaymentMarks() {
       <span className="flex items-center gap-1.5 text-[12px] font-semibold text-ink/60"><Icon name="lock" size={14} stroke={2} /> Secure checkout in the app</span>
       <ul className="flex flex-wrap gap-1.5" aria-label="Ways to pay">
         {PAY.map((p) => (
-          <li key={p.name} title={p.name} className={`flex h-[30px] min-w-[50px] items-center justify-center rounded-[6px] border border-ink/10 bg-sheet px-2.5 text-[11px] font-extrabold text-ink shadow-[0_1px_2px_rgba(0,0,0,.05)] ${p.cls}`}>
-            <span aria-label={p.name}>{p.text}</span>
+          <li key={p.file} title={p.name} className="overflow-hidden rounded-[5px] shadow-[0_1px_2px_rgba(0,0,0,.08)] transition duration-300 hover:-translate-y-0.5">
+            <img src={`./pay/${p.file}.svg`} alt={p.name} width={38} height={24} className="block h-6 w-[38px]" />
           </li>
         ))}
       </ul>
