@@ -125,7 +125,7 @@ export function Hero() {
           <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 p-6 sm:p-12 md:flex-row md:items-end md:justify-between">
             <div key={i} className="rise max-w-2xl">
               <p className="mb-3 inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-semibold text-white backdrop-blur">{slide.eyebrow}</p>
-              <p className="display text-[clamp(32px,5vw,72px)] uppercase leading-[0.95] text-white">{slide.title}</p>
+              <p className="display text-[clamp(27px,5vw,72px)] uppercase leading-[0.95] text-white">{slide.title}</p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <Pill href="#/kits/comfort" variant="solid" dark arrow>Find a kit</Pill>
                 <Pill href="#/how-it-works" variant="outline" dark arrow>How it works</Pill>

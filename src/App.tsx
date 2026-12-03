@@ -1,6 +1,7 @@
 import { HomePage } from "./sections/Home";
 import { Announcement, BackToTop, Footer, Header, NewsletterModal, SiteProvider } from "./sections/Chrome";
 import { AccountPage, CitiesPage, ContactPage, FaqPage, HowPage, KitPage, NotFound, PartnersPage, StoryPage } from "./pages/Pages";
+import { LegalPage } from "./pages/Legal";
 import { useRoute } from "./router";
 
 function Page({ parts }: { parts: string[] }) {
@@ -22,6 +23,8 @@ function Page({ parts }: { parts: string[] }) {
       return <ContactPage />;
     case "faq":
       return <FaqPage />;
+    case "legal":
+      return <LegalPage slug={second} />;
     case "account":
       return <AccountPage />;
     default:

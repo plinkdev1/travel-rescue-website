@@ -89,18 +89,18 @@ export function Header() {
     <>
       <header className={`sticky top-0 z-50 transition-transform duration-500 ${hidden ? "-translate-y-full" : ""}`}>
         <div className={`rounded-t-[28px] border-b transition-colors duration-300 ${scrolled ? "border-line bg-paper/90 backdrop-blur-xl" : "border-transparent bg-paper"}`}>
-          <div className="site grid h-[72px] grid-cols-[1fr_auto_1fr] items-center">
+          <div className="site grid h-[64px] grid-cols-[auto_1fr_auto] items-center gap-2 sm:h-[72px] sm:grid-cols-[1fr_auto_1fr] sm:gap-0">
             <div>
-              <button type="button" onClick={() => setMenu(true)} aria-label="Open menu" className="inline-flex h-10 items-center gap-2 rounded-full border border-ink px-4 text-sm font-semibold transition hover:bg-ink hover:text-paper">
+              <button type="button" onClick={() => setMenu(true)} aria-label="Open menu" className="inline-flex h-10 w-10 items-center justify-center gap-2 rounded-full border border-ink text-sm font-semibold transition hover:bg-ink hover:text-paper sm:w-auto sm:px-4">
                 <Icon name="menu" size={18} stroke={1.8} />
                 <span className="hidden sm:inline">Menu</span>
               </button>
             </div>
-            <a href="#/" aria-label={`${N_BRAND} home`}><Wordmark /></a>
-            <div className="flex items-center justify-end gap-1 sm:gap-2">
-              <button type="button" aria-label="Search" onClick={() => setSearch(true)} className="inline-flex h-10 w-10 items-center justify-center rounded-full transition hover:bg-ink/5"><Icon name="search" size={21} /></button>
+            <a href="#/" aria-label={`${N_BRAND} home`} className="justify-self-center"><Wordmark /></a>
+            <div className="flex items-center justify-end gap-0.5 sm:gap-2">
+              <button type="button" aria-label="Search" onClick={() => setSearch(true)} className="inline-flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-ink/5 sm:h-10 sm:w-10"><Icon name="search" size={21} /></button>
               <a href="#/account" aria-label="Sign in" className="hidden h-10 w-10 items-center justify-center rounded-full transition hover:bg-ink/5 sm:inline-flex"><Icon name="user" size={21} /></a>
-              <button type="button" aria-label={`Your booking, ${bag.length} kit${bag.length === 1 ? "" : "s"}`} onClick={openBag} className="relative inline-flex h-10 w-10 items-center justify-center rounded-full transition hover:bg-ink/5">
+              <button type="button" aria-label={`Your booking, ${bag.length} kit${bag.length === 1 ? "" : "s"}`} onClick={openBag} className="relative inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full transition hover:bg-ink/5">
                 <Icon name="bag" size={21} />
                 {bag.length > 0 ? <span className="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-[11px] font-bold text-accentInk">{bag.length}</span> : null}
               </button>
@@ -169,7 +169,7 @@ function SearchOverlay({ open, onClose }: { open: boolean; onClose: () => void }
       <div className="p-6 sm:p-10">
         <label className="flex items-center gap-3 border-b-2 border-ink pb-3">
           <Icon name="search" size={26} />
-          <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a city or a kit…" className="display w-full bg-transparent text-[clamp(22px,3vw,34px)] outline-none placeholder:text-muted/60" aria-label="Search" />
+          <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="City or kit…" className="display w-full bg-transparent min-w-0 pr-12 text-[clamp(18px,3vw,34px)] outline-none sm:pr-0 placeholder:text-muted/60" aria-label="Search" />
         </label>
         <div className="mt-8 grid gap-10 md:grid-cols-[1fr_1.4fr]">
           <div>
@@ -272,7 +272,7 @@ export function KitPicker({ kit, onBook, compact = false }: { kit: Kit; onBook: 
           <span className="flex h-11 min-w-[72px] items-center justify-center whitespace-nowrap rounded-full bg-sheet px-3 text-sm font-semibold">{days} day{days > 1 ? "s" : ""}</span>
           <button type="button" aria-label="One day more" onClick={() => setDays((d) => Math.min(14, d + 1))} className="flex h-11 w-11 items-center justify-center rounded-full transition hover:bg-sheet"><Icon name="plus" size={18} /></button>
         </div>
-        <Pill className="h-14 flex-1" onClick={() => onBook(size, days)}>Book · {money(kit.pricePerDay * days)}</Pill>
+        <Pill className="h-14 w-full shrink-0 sm:w-auto sm:flex-1" onClick={() => onBook(size, days)}>Book · {money(kit.pricePerDay * days)}</Pill>
       </div>
       <div className="flex items-center justify-between rounded-2xl border border-line px-4 py-3 text-sm">
         <span><span className="font-semibold">Ready near you</span><br /><span className="text-muted">Usually within 20 minutes</span></span>
@@ -368,12 +368,21 @@ export function NewsletterModal() {
 export function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > window.innerHeight);
+    // On a phone it only appears while scrolling back up, so it never sits on top of what is
+    // being read; on larger screens it stays once the first screen is passed.
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const far = y > window.innerHeight * 1.5;
+      const phone = window.innerWidth < 640;
+      setShow((prev) => far && (!phone || y < last - 4 || (prev && y <= last)));
+      if (Math.abs(y - last) > 4) last = y;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <button type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0 })} className={`fixed bottom-6 left-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-ink text-white shadow-xl transition duration-500 hover:-translate-y-1 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
+    <button type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0 })} className={`fixed bottom-4 right-4 z-40 flex h-11 w-11 items-center sm:bottom-6 sm:left-6 sm:right-auto sm:h-12 sm:w-12 justify-center rounded-full border-2 border-white bg-ink text-white shadow-xl transition duration-500 hover:-translate-y-1 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}>
       <Icon name="up" size={20} stroke={2} />
     </button>
   );
@@ -387,7 +396,7 @@ export function Footer() {
   return (
     <footer className="bg-mist">
       <div className="site grid gap-12 py-16 lg:grid-cols-[1.1fr_1.6fr] lg:gap-0">
-        <div className="lg:border-r lg:border-ink/10 lg:pr-16">
+        <div className="min-w-0 lg:border-r lg:border-ink/10 lg:pr-16">
           <Wordmark size="lg" />
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink/80">{brand.tagline} Sealed, clean kits at cafés, hotels and lockers — or delivered to you — and returned anywhere.</p>
           <p className="display mt-10 text-[28px]">Get in touch</p>
@@ -421,7 +430,7 @@ export function Footer() {
           <div className="flex flex-col gap-2 text-[13px] text-ink/60 lg:items-center">
             <span>© 2026 {N_BRAND} · A proof of concept — sample content and figures.</span>
             <span className="flex flex-wrap gap-x-4 gap-y-1">
-              {[["Privacy", "#/faq"], ["Terms", "#/faq"], ["Cookies", "#/faq"], ["Contact", "#/contact"]].map(([l, h]) => (
+              {[["Privacy", "#/legal/privacy"], ["Terms", "#/legal/terms"], ["Cookies", "#/legal/cookies"], ["Contact", "#/contact"]].map(([l, h]) => (
                 <a key={l} href={h} className="underline-offset-4 transition hover:text-ink hover:underline">{l}</a>
               ))}
             </span>

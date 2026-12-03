@@ -42,7 +42,7 @@ export function Wordmark({ inverse = false, size = "md" }: { inverse?: boolean; 
   return (
     <span className="inline-flex items-center gap-2.5" aria-label={brand.id === "rebound" ? "Rebound" : brand.name}>
       <Mark size={size === "lg" ? 40 : 26} inverse={inverse} />
-      <span className={`display whitespace-nowrap leading-none tracking-tight ${size === "lg" ? "text-[30px]" : "text-[15px] sm:text-[21px]"} ${inverse ? "text-white" : "text-ink"} ${brand.id === "rebound" ? "" : "uppercase"}`} style={brand.id === "rebound" ? { letterSpacing: "-0.04em" } : { letterSpacing: "-0.02em" }}>
+      <span className={`display whitespace-nowrap leading-none tracking-tight ${size === "lg" ? "text-[21px] min-[400px]:text-[30px]" : brand.id === "rebound" ? "text-[19px] sm:text-[22px]" : "text-[13px] min-[400px]:text-[15px] sm:text-[21px]"} ${inverse ? "text-white" : "text-ink"} ${brand.id === "rebound" ? "" : "uppercase"}`} style={brand.id === "rebound" ? { letterSpacing: "-0.04em" } : { letterSpacing: "-0.02em" }}>
         {text}
       </span>
     </span>
