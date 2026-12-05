@@ -1,16 +1,13 @@
 {
   "name": "@travel-rescue/website",
-  "version": "0.6.0-dev.9",
+  "version": "0.6.0-dev.10",
   "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "type": "module",
   "description": "Travel Rescue — brandable marketing landing site. Static SPA, white-label.",
   "scripts": {
     "dev": "vite",
-    "dev:rebound": "VITE_BRAND=rebound vite",
-    "build": "npm run build:travel-rescue && npm run build:rebound",
-    "build:travel-rescue": "VITE_BRAND=travel-rescue vite build --outDir dist/travel-rescue --emptyOutDir",
-    "build:rebound": "VITE_BRAND=rebound vite build --outDir dist/rebound --emptyOutDir",
+    "build": "VITE_BRAND=travel-rescue vite build --outDir dist --emptyOutDir",
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "release": "bash scripts/make-release.sh"

@@ -1,10 +1,9 @@
-import { rebound } from "./rebound";
 import { travelRescue } from "./travelRescue";
 import type { Brand } from "./types";
 
-const BRANDS: Record<string, Brand> = { "travel-rescue": travelRescue, rebound };
+const BRANDS: Record<string, Brand> = { "travel-rescue": travelRescue };
 
-/** The edition this build is for: `VITE_BRAND=rebound npm run build`. */
+/** The brand this build is for. The Rebound edition is generated in rebound-ecosystem-bundle. */
 export const brand: Brand = BRANDS[import.meta.env.VITE_BRAND ?? "travel-rescue"] ?? travelRescue;
 
 /** Put the brand's colours and fonts on the page, before the first paint. */
